@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Cake Shop</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #ffe6f0;
+  color: #5a2a3c;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #ff8fb1, #ff5d95);
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+/* PRODUK */
+.products {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  padding: 15px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.card h3 {
+  margin: 10px 0 5px;
+}
+
+.price {
+  color: #ff4f8b;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.card small {
+  display: block;
+  margin-bottom: 10px;
+  color: #777;
+}
+
+.card button {
+  background: #ff8fb1;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #ff4f8b;
+}
+
+/* KERANJANG */
+.cart {
+  background: white;
+  margin: 20px;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.cart h2 {
+  margin-top: 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.qty-btn {
+  background: #ff8fb1;
+  border: none;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 0 3px;
+}
+
+.remove-btn {
+  background: #ff4f8b;
+  border: none;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 16px;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.checkout {
+  margin-top: 15px;
+}
+
+.checkout button {
+  width: 100%;
+  background: #25D366;
+  border: none;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.checkout button:hover {
+  background: #1da851;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Media Cake Shop 🍰</h1>
+  <p>Aneka Kue Basah • Rp10.000 / plastik (13 biji)</p>
+</header>
+
+<section class="products">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1604908554166-5f98efdbec0a">
+    <h3>Klepon</h3>
+    <div class="price">Rp 10.000</div>
+    <small>1 plastik = 13 biji</small>
+    <button onclick="addItem('Klepon')">Tambah</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1612198790700-0ff2a4b4a2cf">
+    <h3>Dadar Gulung</h3>
+    <div class="price">Rp 10.000</div>
+    <small>1 plastik = 13 biji</small>
+    <button onclick="addItem('Dadar Gulung')">Tambah</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1629385701021-2628de48f3a5">
+    <h3>Onde-onde</h3>
+    <div class="price">Rp 10.000</div>
+    <small>1 plastik = 13 biji</small>
+    <button onclick="addItem('Onde-onde')">Tambah</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7">
+    <h3>Kue Lapis</h3>
+    <div class="price">Rp 10.000</div>
+    <small>1 plastik = 13 biji</small>
+    <button onclick="addItem('Kue Lapis')">Tambah</button>
+  </div>
+</section>
+
+<section class="cart">
+  <h2>🛒 Keranjang</h2>
+  <div id="cartItems"></div>
+  <div class="total">Total: Rp <span id="total">0</span></div>
+
+  <div class="checkout">
+    <button onclick="checkout()">Checkout via WhatsApp</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Media Cake Shop • Order via WhatsApp
+</footer>
+
+<script>
+const price = 10000;
+let cart = {};
+
+function addItem(name) {
+  cart[name] = (cart[name] || 0) + 1;
+  renderCart();
+}
+
+function changeQty(name, delta) {
+  cart[name] += delta;
+  if (cart[name] <= 0) delete cart[name];
+  renderCart();
+}
+
+function removeItem(name) {
+  delete cart[name];
+  renderCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById("cartItems");
+  cartItems.innerHTML = "";
+  let total = 0;
+
+  for (let item in cart) {
+    const qty = cart[item];
+    const subtotal = qty * price;
+    total += subtotal;
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <strong>${item}</strong><br>
+          <button class="qty-btn" onclick="changeQty('${item}',-1)">−</button>
+          ${qty}
+          <button class="qty-btn" onclick="changeQty('${item}',1)">+</button>
+          <button class="remove-btn" onclick="removeItem('${item}')">x</button>
+        </div>
+        <div>Rp ${subtotal}</div>
+      </div>
+    `;
+  }
+
+  document.getElementById("total").innerText = total;
+}
+
+function checkout() {
+  if (Object.keys(cart).length === 0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  let msg = "Halo Media Cake Shop,%0ASaya ingin pesan:%0A";
+  let total = 0;
+
+  for (let item in cart) {
+    msg += `- ${item} x${cart[item]} plastik%0A`;
+    total += cart[item] * price;
+  }
+
+  msg += `%0ATotal: Rp ${total}`;
+
+  window.open("https://wa.me/6285380297590?text=" + msg, "_blank");
+}
+</script>
+
+</body>
+  </html>
